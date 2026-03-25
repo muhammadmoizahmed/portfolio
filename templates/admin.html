@@ -1,0 +1,708 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="max-w-6xl mx-auto px-4 py-16">
+  <div class="mb-8 flex items-center justify-between" data-aos="fade-up">
+    <div class="flex items-center gap-3">
+      <button type="button" class="md:hidden px-3 py-2 rounded-lg bg-gray-800 border border-gray-700" onclick="openAdminSidebar()"><i class="fa-solid fa-bars"></i></button>
+      <h2 class="text-3xl font-semibold">Admin Panel</h2>
+    </div>
+    <a href="{{ url_for('logout') }}" class="px-4 py-2 bg-red-600 hover:bg-red-500 rounded text-white text-sm font-medium transition-colors">Logout</a>
+  </div>
+
+  <div class="flex flex-col md:flex-row gap-8">
+    <div id="admin-overlay" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden" onclick="closeAdminSidebar()"></div>
+    <!-- Sidebar Navigation -->
+    <div id="admin-sidebar" class="md:w-1/4 flex flex-col gap-2 md:sticky md:top-24 fixed md:relative inset-y-0 left-0 w-72 bg-gray-900/95 border-r border-gray-800 p-4 -translate-x-full md:translate-x-0 transition-transform duration-200 z-50" data-aos="fade-right">
+      <button data-ripple onclick="showTab('site')" id="tab-site" class="text-left px-4 py-3 rounded-xl bg-gray-800 hover:bg-teal-700 focus:bg-teal-600 transition-colors">Site Info</button>
+      <button data-ripple onclick="showTab('social')" id="tab-social" class="text-left px-4 py-3 rounded-xl bg-gray-800 hover:bg-teal-700 focus:bg-teal-600 transition-colors">Social Links</button>
+      <button data-ripple onclick="showTab('about')" id="tab-about" class="text-left px-4 py-3 rounded-xl bg-gray-800 hover:bg-teal-700 focus:bg-teal-600 transition-colors">About Me</button>
+      <button data-ripple onclick="showTab('experience')" id="tab-experience" class="text-left px-4 py-3 rounded-xl bg-gray-800 hover:bg-teal-700 focus:bg-teal-600 transition-colors">Experience</button>
+      <button data-ripple onclick="showTab('skills')" id="tab-skills" class="text-left px-4 py-3 rounded-xl bg-gray-800 hover:bg-teal-700 focus:bg-teal-600 transition-colors">Skills</button>
+      <button data-ripple onclick="showTab('projects')" id="tab-projects" class="text-left px-4 py-3 rounded-xl bg-gray-800 hover:bg-teal-700 focus:bg-teal-600 transition-colors">Projects</button>
+      <button data-ripple onclick="showTab('contact')" id="tab-contact" class="text-left px-4 py-3 rounded-xl bg-gray-800 hover:bg-teal-700 focus:bg-teal-600 transition-colors">Contact</button>
+    </div>
+
+    <!-- Content Area -->
+    <div class="md:w-3/4" data-aos="fade-left">
+      
+      <!-- Site Info Tab -->
+      <div id="content-site" class="tab-content hidden transition-all duration-200">
+        <h3 class="text-xl font-semibold mb-4">Site Information</h3>
+        <form action="{{ url_for('admin') }}" method="POST" enctype="multipart/form-data" class="space-y-4 border border-gray-800 rounded-2xl p-6 bg-gray-800/50">
+          <input type="hidden" name="section" value="site">
+          <div>
+            <label class="block text-sm mb-2">Site Title</label>
+            <input name="title" type="text" value="{{ content.site.title }}" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600">
+          </div>
+          <div>
+            <label class="block text-sm mb-2">Brand Name</label>
+            <input name="brand" type="text" value="{{ content.site.brand }}" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600">
+          </div>
+          <div>
+            <label class="block text-sm mb-2">Role / Subtitle</label>
+            <input name="role" type="text" value="{{ content.site.role }}" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600">
+          </div>
+          <div>
+            <label class="block text-sm mb-2">Hero Description</label>
+            <textarea name="description" rows="3" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600">{{ content.site.description }}</textarea>
+          </div>
+          <div>
+            <label class="block text-sm mb-2">Profile Image</label>
+            {% if content.site.image %}
+            <img src="{{ url_for('static', filename='uploads/' + content.site.image) }}" class="h-24 w-24 rounded-full object-cover mb-2 border border-gray-700">
+            {% endif %}
+            <input name="image" type="file" class="w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-teal-600 file:text-white hover:file:bg-teal-500">
+            <p class="text-xs text-gray-500 mt-1">Recommended size: 400x400px</p>
+          </div>
+          <div>
+            <label class="block text-sm mb-2">Resume PDF</label>
+            {% if content.site.resume %}
+            <a href="{{ url_for('static', filename='uploads/' + content.site.resume) }}" target="_blank" class="text-teal-400 hover:underline text-sm">Current Resume</a>
+            {% endif %}
+            <input name="resume" type="file" class="w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-teal-600 file:text-white hover:file:bg-teal-500">
+            <p class="text-xs text-gray-500 mt-1">PDF only</p>
+          </div>
+          <button type="submit" class="px-6 py-3 rounded bg-teal-600 hover:bg-teal-500">Save Site Info</button>
+        </form>
+      </div>
+
+      <!-- Social Links Tab -->
+      <div id="content-social" class="tab-content hidden transition-all duration-200">
+        <h3 class="text-xl font-semibold mb-4">Social Links</h3>
+        <div class="grid md:grid-cols-2 gap-8">
+           <!-- Add Link Form -->
+           <div class="border border-gray-800 rounded-2xl p-6 bg-gray-800/50 h-fit">
+              <h4 class="text-lg font-medium mb-3">Add / Update Link</h4>
+              <form action="{{ url_for('admin') }}" method="POST" enctype="multipart/form-data" class="space-y-4" id="social-form">
+                 <input type="hidden" name="section" value="social">
+                 <input type="hidden" name="action" value="add" id="social-action">
+                 <input type="hidden" name="index" id="social-index">
+                 <div>
+                    <label class="block text-sm mb-2">Platform Name</label>
+                 <input name="name" id="social-name" type="text" placeholder="GitHub" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600" required>
+                 </div>
+                 <div>
+                    <label class="block text-sm mb-2">URL</label>
+                    <input name="url" id="social-url" type="url" placeholder="https://..." class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600" required>
+                 </div>
+                 <div>
+                    <label class="block text-sm mb-2">Icon Class (optional if image uploaded)</label>
+                    <input name="icon" id="social-icon" type="text" placeholder="fa-brands fa-github" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600">
+                 </div>
+                 <div>
+                    <label class="block text-sm mb-2">Or Upload Icon/Image</label>
+                    <input name="image" type="file" class="w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-teal-600 file:text-white hover:file:bg-teal-500">
+                    <p class="text-xs text-gray-500 mt-1">Recommended size: 64x64px or SVG</p>
+                 </div>
+                 <div class="flex gap-2">
+                   <button type="submit" class="flex-1 px-6 py-3 rounded bg-teal-600 hover:bg-teal-500">Save</button>
+                   <button type="button" onclick="resetSocialForm()" class="px-4 py-3 rounded bg-gray-700 hover:bg-gray-600">Clear</button>
+                 </div>
+              </form>
+           </div>
+           <!-- List -->
+           <div class="space-y-2">
+              <h4 class="text-lg font-medium mb-3">Current Links</h4>
+              {% for social in content.social %}
+              <div class="flex items-center justify-between p-3 rounded bg-gray-800 border border-gray-700">
+                 <div class="flex items-center gap-3 overflow-hidden">
+                    {% if social.image %}
+                    <img src="{{ url_for('static', filename='uploads/' + social.image) }}" class="w-6 h-6 object-contain">
+                    {% else %}
+                    <i class="{{ social.icon }} text-teal-400 w-6 text-center"></i>
+                    {% endif %}
+                    <div class="truncate">
+                      <div class="font-medium">{{ social.name }}</div>
+                      <div class="text-xs text-gray-500 truncate">{{ social.url }}</div>
+                    </div>
+                 </div>
+                 <div class="flex gap-2 flex-shrink-0">
+                   <button onclick="editSocial(Number(this.dataset.index), this)" data-index="{{ loop.index0 }}" data-social='{{ social|tojson|forceescape }}' class="text-teal-400 hover:text-teal-300"><i class="fa-solid fa-pen"></i></button>
+                   <form action="{{ url_for('admin') }}" method="POST" class="inline" onsubmit="return confirm('Delete?');">
+                      <input type="hidden" name="section" value="social">
+                      <input type="hidden" name="action" value="delete">
+                      <input type="hidden" name="index" value="{{ loop.index0 }}">
+                      <button type="submit" class="text-red-400 hover:text-red-300"><i class="fa-solid fa-trash"></i></button>
+                   </form>
+                 </div>
+              </div>
+              {% endfor %}
+           </div>
+        </div>
+      </div>
+
+      <!-- About Tab -->
+      <div id="content-about" class="tab-content hidden transition-all duration-200">
+        <h3 class="text-xl font-semibold mb-4">About Section</h3>
+        <form action="{{ url_for('admin') }}" method="POST" class="space-y-4 border border-gray-800 rounded-2xl p-6 bg-gray-800/50">
+          <input type="hidden" name="section" value="about">
+          <div>
+            <label class="block text-sm mb-2">Paragraph</label>
+            <textarea name="paragraph" rows="8" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600">{{ content.about.paragraph }}</textarea>
+          </div>
+          <button type="submit" class="px-6 py-3 rounded bg-teal-600 hover:bg-teal-500">Save About Section</button>
+        </form>
+      </div>
+
+      <!-- Experience Tab -->
+      <div id="content-experience" class="tab-content hidden transition-all duration-200">
+        <h3 class="text-xl font-semibold mb-4">Experience Management</h3>
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Add/Edit Experience -->
+          <div class="border border-gray-800 rounded-2xl p-6 bg-gray-800/50 h-fit">
+            <h4 class="text-lg font-medium mb-3">Add / Update Experience</h4>
+            <form action="{{ url_for('admin') }}" method="POST" class="space-y-4" id="experience-form">
+              <input type="hidden" name="section" value="experience">
+              <input type="hidden" name="action" value="add" id="experience-action">
+              <input type="hidden" name="index" id="experience-index">
+              <div>
+                <label class="block text-sm mb-2">Company Name</label>
+                <input name="company" id="experience-company" type="text" placeholder="e.g. Google" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600" required>
+              </div>
+              <div>
+                <label class="block text-sm mb-2">Role / Title</label>
+                <input name="role" id="experience-role" type="text" placeholder="e.g. Senior Developer" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600" required>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm mb-2 text-gray-400"><i class="fa-regular fa-calendar text-teal-500 mr-2"></i>Start Date</label>
+                    <div class="flex gap-3">
+                      <div class="relative w-1/2">
+                        <select name="start_month" id="exp-start-month" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600 appearance-none text-white text-center cursor-pointer hover:border-teal-500 transition-colors">
+                          <option value="" class="text-gray-500">Month</option>
+                          <option value="01">January</option>
+                          <option value="02">February</option>
+                          <option value="03">March</option>
+                          <option value="04">April</option>
+                          <option value="05">May</option>
+                          <option value="06">June</option>
+                          <option value="07">July</option>
+                          <option value="08">August</option>
+                          <option value="09">September</option>
+                          <option value="10">October</option>
+                          <option value="11">November</option>
+                          <option value="12">December</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
+                          <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </div>
+                      </div>
+                      <div class="relative w-1/2">
+                        <select name="start_year" id="exp-start-year" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600 appearance-none text-white text-center cursor-pointer hover:border-teal-500 transition-colors">
+                          <option value="" class="text-gray-500">Year</option>
+                          <!-- Populated by JS -->
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
+                          <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-sm mb-2 text-gray-400"><i class="fa-regular fa-calendar text-teal-500 mr-2"></i>End Date</label>
+                    <div class="flex gap-3">
+                      <div class="relative w-1/2">
+                        <select name="end_month" id="exp-end-month" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600 appearance-none text-white text-center cursor-pointer hover:border-teal-500 transition-colors">
+                          <option value="" class="text-gray-500">Month</option>
+                          <option value="01">January</option>
+                          <option value="02">February</option>
+                          <option value="03">March</option>
+                          <option value="04">April</option>
+                          <option value="05">May</option>
+                          <option value="06">June</option>
+                          <option value="07">July</option>
+                          <option value="08">August</option>
+                          <option value="09">September</option>
+                          <option value="10">October</option>
+                          <option value="11">November</option>
+                          <option value="12">December</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
+                          <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </div>
+                      </div>
+                      <div class="relative w-1/2">
+                        <select name="end_year" id="exp-end-year" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600 appearance-none text-white text-center cursor-pointer hover:border-teal-500 transition-colors">
+                          <option value="" class="text-gray-500">Year</option>
+                          <!-- Populated by JS -->
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
+                          <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              <div class="flex items-center gap-2 pt-2">
+                 <label class="inline-flex items-center cursor-pointer">
+                   <input type="checkbox" name="is_current" id="experience-is-current" class="sr-only peer">
+                   <div class="relative w-11 h-6 bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-800 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all border-gray-600 peer-checked:bg-teal-600"></div>
+                   <span class="ms-3 text-sm font-medium text-gray-300">I currently work here</span>
+                 </label>
+              </div>
+              <div>
+                <label class="block text-sm mb-2">Description</label>
+                <textarea name="description" id="experience-description" rows="4" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600" required></textarea>
+              </div>
+              <div class="flex gap-2">
+                <button type="submit" class="flex-1 px-6 py-3 rounded bg-teal-600 hover:bg-teal-500">Save</button>
+                <button type="button" onclick="resetExperienceForm()" class="px-4 py-3 rounded bg-gray-700 hover:bg-gray-600">Clear</button>
+              </div>
+            </form>
+          </div>
+          <!-- List Experience -->
+          <div class="space-y-4">
+            <h4 class="text-lg font-medium mb-3">Work History</h4>
+            {% if content.experience %}
+            {% for exp in content.experience %}
+            <div class="border border-gray-800 rounded-lg p-4 bg-gray-800/50">
+              <div class="flex justify-between items-start mb-2">
+                <div>
+                  <h5 class="font-bold text-lg text-white">{{ exp.role }}</h5>
+                  <div class="text-teal-400 text-sm">{{ exp.company }}</div>
+                </div>
+                <span class="text-xs px-2 py-1 rounded bg-gray-700 text-gray-300">{{ exp.duration }}</span>
+              </div>
+              <p class="text-gray-400 text-sm mb-3">{{ exp.description }}</p>
+              <div class="flex gap-2 justify-end">
+                <button onclick="editExperience(Number(this.dataset.index), this)" data-index="{{ loop.index0 }}" data-experience='{{ exp|tojson|forceescape }}' class="text-teal-400 hover:text-teal-300 text-sm flex items-center gap-1"><i class="fa-solid fa-pen"></i> Edit</button>
+                <form action="{{ url_for('admin') }}" method="POST" class="inline" onsubmit="return confirm('Delete this experience?');">
+                  <input type="hidden" name="section" value="experience">
+                  <input type="hidden" name="action" value="delete">
+                  <input type="hidden" name="index" value="{{ loop.index0 }}">
+                  <button type="submit" class="text-red-400 hover:text-red-300 text-sm flex items-center gap-1"><i class="fa-solid fa-trash"></i> Delete</button>
+                </form>
+              </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p class="text-gray-500 italic">No experience entries found.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills Tab -->
+      <div id="content-skills" class="tab-content hidden transition-all duration-200">
+        <h3 class="text-xl font-semibold mb-4">Skills Management</h3>
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Add/Edit Skill -->
+          <div class="border border-gray-800 rounded-2xl p-6 bg-gray-800/50 h-fit">
+            <h4 class="text-lg font-medium mb-3">Add / Update Skill</h4>
+            <form action="{{ url_for('admin') }}" method="POST" enctype="multipart/form-data" class="space-y-4" id="skill-form">
+              <input type="hidden" name="section" value="skills">
+              <input type="hidden" name="action" value="add" id="skill-action">
+              <input type="hidden" name="index" id="skill-index">
+              <div>
+                <label class="block text-sm mb-2">Skill Name</label>
+                <input name="name" id="skill-name" type="text" placeholder="e.g. Python" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600" required>
+              </div>
+              <div class="grid grid-cols-1 gap-4">
+                <div>
+                  <label class="block text-sm mb-2">Level</label>
+                  <select name="level" id="skill-level" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600">
+                    <option>Beginner</option>
+                    <option selected>Intermediate</option>
+                    <option>Advanced</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm mb-2">Icon Class (FontAwesome)</label>
+                <input name="icon" id="skill-icon" type="text" placeholder="e.g. fa-brands fa-python" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600">
+              </div>
+              <div>
+                <label class="block text-sm mb-2">Or Upload Image</label>
+                <input name="image" type="file" class="w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-teal-600 file:text-white hover:file:bg-teal-500">
+                <p class="text-xs text-gray-500 mt-1">If image is uploaded, it overrides the icon. (Recommended size: 64x64px or SVG)</p>
+              </div>
+              <div class="flex gap-2">
+                <button type="submit" class="flex-1 px-6 py-3 rounded bg-teal-600 hover:bg-teal-500">Save</button>
+                <button type="button" onclick="resetSkillForm()" class="px-4 py-3 rounded bg-gray-700 hover:bg-gray-600">Clear</button>
+              </div>
+            </form>
+          </div>
+          <!-- List Skills -->
+          <div class="space-y-2">
+            <h4 class="text-lg font-medium mb-3">Current Skills</h4>
+            {% for skill in content.skills %}
+            <div class="flex items-center justify-between p-3 rounded bg-gray-800 border border-gray-700">
+              <div class="flex items-center gap-3">
+                {% if skill.image %}
+                <img src="{{ url_for('static', filename='uploads/' + skill.image) }}" class="w-8 h-8 rounded-full object-cover">
+                {% else %}
+                <i class="{{ skill.icon }} text-teal-400 w-8 text-center text-xl"></i>
+                {% endif %}
+                <span class="font-medium">{{ skill.name }}</span>
+              </div>
+              {% if skill.level %}
+              <div class="mt-2 flex items-center gap-1.5">
+                {% set lvl = 2 if skill.level=='Beginner' else 4 if skill.level=='Intermediate' else 6 %}
+                {% for i in range(6) %}
+                  <span class="inline-block w-2 h-2 rounded-full {{ 'bg-teal-500' if i < lvl else 'bg-gray-700' }}"></span>
+                {% endfor %}
+              </div>
+              {% endif %}
+              <div class="flex gap-2">
+                <button onclick="editSkill(Number(this.dataset.index), this)" data-index="{{ loop.index0 }}" data-skill='{{ skill|tojson|forceescape }}' class="text-teal-400 hover:text-teal-300"><i class="fa-solid fa-pen"></i></button>
+                <form action="{{ url_for('admin') }}" method="POST" class="inline" onsubmit="return confirm('Delete this skill?');">
+                  <input type="hidden" name="section" value="skills">
+                  <input type="hidden" name="action" value="delete">
+                  <input type="hidden" name="index" value="{{ loop.index0 }}">
+                  <button type="submit" class="text-red-400 hover:text-red-300"><i class="fa-solid fa-trash"></i></button>
+                </form>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Projects Tab -->
+      <div id="content-projects" class="tab-content hidden transition-all duration-200">
+        <h3 class="text-xl font-semibold mb-4">Project Management</h3>
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Add/Edit Form -->
+          <div class="border border-gray-800 rounded-2xl p-6 bg-gray-800/50 h-fit sticky top-24">
+            <h4 class="text-lg font-medium mb-3">Add / Update Project</h4>
+            <form action="{{ url_for('admin') }}" method="POST" enctype="multipart/form-data" class="space-y-4" id="project-form">
+              <input type="hidden" name="section" value="project">
+              <input type="hidden" name="action" value="save">
+              <div>
+                <label class="block text-sm mb-2">Index (leave empty for new)</label>
+                <input name="index" id="proj-index" type="text" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600" placeholder="New Project">
+              </div>
+              <div>
+                <label class="block text-sm mb-2">Title</label>
+                <input name="title" id="proj-title" type="text" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600" required>
+              </div>
+              <div>
+                <label class="block text-sm mb-2">Description</label>
+                <textarea name="description" id="proj-desc" rows="4" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600" required></textarea>
+              </div>
+              <div>
+                <label class="block text-sm mb-2">GitHub Link</label>
+                <input name="link" id="proj-link" type="url" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600">
+              </div>
+              <div>
+                <label class="block text-sm mb-2">Live Demo Link</label>
+                <input name="demo_link" id="proj-demo-link" type="url" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600">
+              </div>
+              <div>
+                <label class="block text-sm mb-2">Upload Images</label>
+                <input name="new_images" type="file" multiple class="w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-teal-600 file:text-white hover:file:bg-teal-500">
+                <p class="text-xs text-gray-500 mt-1">Recommended size: 1200x800px</p>
+              </div>
+              <div>
+                <label class="block text-sm mb-2">Upload PDF Document</label>
+                <input name="pdf_file" type="file" accept=".pdf" class="w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-500">
+                <p class="text-xs text-gray-500 mt-1">Upload project documentation or case study PDF</p>
+              </div>
+              <div id="proj-existing-images" class="hidden">
+                 <label class="block text-sm mb-2">Existing Images (Check to delete)</label>
+                 <div id="proj-images-list" class="flex flex-wrap gap-2"></div>
+              </div>
+              <div class="flex gap-2">
+                <button type="submit" class="flex-1 px-6 py-3 rounded bg-teal-600 hover:bg-teal-500">Save</button>
+                <button type="button" onclick="resetProjectForm()" class="px-4 py-3 rounded bg-gray-700 hover:bg-gray-600">Clear</button>
+              </div>
+            </form>
+          </div>
+          <!-- Project List -->
+          <div class="space-y-4">
+            <h4 class="text-lg font-medium mb-3">Existing Projects</h4>
+            {% for proj in content.projects.all %}
+            <div class="border border-gray-800 rounded-lg p-4 bg-gray-800/50 relative group">
+              <div class="absolute top-2 right-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                <button onclick="editProject(Number(this.dataset.index), this)" data-index="{{ loop.index0 }}" data-project='{{ proj|tojson|forceescape }}' class="p-2 bg-teal-600 rounded text-white hover:bg-teal-500"><i class="fa-solid fa-pen"></i></button>
+                <form action="{{ url_for('admin') }}" method="POST" onsubmit="return confirm('Delete this project?');">
+                    <input type="hidden" name="section" value="project">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="index" value="{{ loop.index0 }}">
+                    <button type="submit" class="p-2 bg-red-600 rounded text-white hover:bg-red-500"><i class="fa-solid fa-trash"></i></button>
+                </form>
+              </div>
+              <div class="text-sm text-gray-400 mb-1">#{{ loop.index0 }}</div>
+              <h5 class="font-semibold text-lg">{{ proj.title }}</h5>
+              <p class="text-gray-400 text-sm mt-1 line-clamp-2">{{ proj.description }}</p>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      
+      <!-- Contact Tab -->
+      <div id="content-contact" class="tab-content hidden transition-all duration-200">
+        <h3 class="text-xl font-semibold mb-4">Contact Settings</h3>
+        <div class="space-y-6">
+          <!-- Contact Information -->
+          <div class="border border-gray-800 rounded-2xl p-6 bg-gray-800/50">
+            <h4 class="text-lg font-medium mb-4">Contact Information</h4>
+            <form action="{{ url_for('admin') }}" method="POST" class="space-y-4">
+              <input type="hidden" name="section" value="contact">
+              <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm mb-2">Email Address</label>
+                  <input name="email" type="email" value="{{ content.contact.email if content.contact else '' }}" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600">
+                </div>
+                <div>
+                  <label class="block text-sm mb-2">Phone Number</label>
+                  <input name="phone" type="tel" value="{{ content.contact.phone if content.contact else '' }}" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600">
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm mb-2">Address</label>
+                <textarea name="address" rows="3" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600">{{ content.contact.address if content.contact else '' }}</textarea>
+              </div>
+              <div>
+                <label class="block text-sm mb-2">Contact Form Message</label>
+                <textarea name="form_message" rows="3" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-600" placeholder="Message displayed above contact form">{{ content.contact.form_message if content.contact else '' }}</textarea>
+              </div>
+              <button type="submit" class="px-6 py-3 rounded bg-teal-600 hover:bg-teal-500">Save Contact Settings</button>
+            </form>
+          </div>
+          
+          <!-- Contact Messages -->
+          <div class="border border-gray-800 rounded-2xl p-6 bg-gray-800/50">
+            <h4 class="text-lg font-medium mb-4">Recent Contact Messages</h4>
+            <div class="space-y-3">
+              {% if content.messages and content.messages|length > 0 %}
+                {% for msg in content.messages[-5:] %}
+                <div class="p-4 rounded-lg bg-gray-900 border border-gray-700">
+                  <div class="flex justify-between items-start mb-2">
+                    <div>
+                      <div class="font-medium">{{ msg.name }}</div>
+                      <div class="text-sm text-gray-400">{{ msg.email }}</div>
+                    </div>
+                    <div class="text-xs text-gray-500">{{ msg.date }}</div>
+                  </div>
+                  <div class="text-sm text-gray-300">{{ msg.message }}</div>
+                </div>
+                {% endfor %}
+              {% else %}
+                <div class="text-center py-8 text-gray-400">
+                  <i class="fa-solid fa-envelope text-3xl mb-2"></i>
+                  <p>No contact messages yet</p>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  function openAdminSidebar() {
+    const sidebar = document.getElementById('admin-sidebar');
+    const overlay = document.getElementById('admin-overlay');
+    if (sidebar && overlay) {
+      sidebar.classList.remove('-translate-x-full');
+      overlay.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+  }
+  function closeAdminSidebar() {
+    const sidebar = document.getElementById('admin-sidebar');
+    const overlay = document.getElementById('admin-overlay');
+    if (sidebar && overlay) {
+      sidebar.classList.add('-translate-x-full');
+      overlay.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+  }
+  function showTab(tabId) {
+    const next = document.getElementById('content-' + tabId);
+    const current = document.querySelector('.tab-content:not(.hidden)');
+    if (current && current !== next) {
+      current.classList.add('opacity-0', 'translate-y-1');
+      setTimeout(() => {
+        current.classList.add('hidden');
+        current.classList.remove('opacity-0', 'translate-y-1');
+      }, 150);
+    }
+    // Show target with a subtle transition
+    next.classList.remove('hidden');
+    next.classList.add('opacity-0', 'translate-y-1');
+    requestAnimationFrame(() => {
+      next.classList.remove('opacity-0', 'translate-y-1');
+    });
+    
+    // Update tab styles
+    document.querySelectorAll('[id^="tab-"]').forEach(el => {
+      el.classList.remove('bg-teal-600', 'text-white');
+      el.classList.add('bg-gray-800');
+    });
+    document.getElementById('tab-' + tabId).classList.remove('bg-gray-800');
+    document.getElementById('tab-' + tabId).classList.add('bg-teal-600', 'text-white');
+    
+    // Persist to local storage
+    localStorage.setItem('adminTab', tabId);
+    if (window.innerWidth < 768) closeAdminSidebar();
+  }
+  
+  // Populate Years
+  function populateYears() {
+     const currentYear = new Date().getFullYear();
+     const startYear = 1970;
+     const endYear = currentYear + 50;
+     const selects = ['exp-start-year', 'exp-end-year'];
+     
+     selects.forEach(id => {
+       const el = document.getElementById(id);
+       if(el) {
+         for(let y = endYear; y >= startYear; y--) {
+           const opt = document.createElement('option');
+           opt.value = y;
+           opt.textContent = y;
+           el.appendChild(opt);
+         }
+       }
+     });
+  }
+  populateYears();
+
+  // Toggle End Date based on Is Current
+  const isCurrentCheck = document.getElementById('experience-is-current');
+  const endMonth = document.getElementById('exp-end-month');
+  const endYear = document.getElementById('exp-end-year');
+
+  if(isCurrentCheck) {
+    isCurrentCheck.addEventListener('change', function() {
+       if(this.checked) {
+         if(endMonth) { endMonth.disabled = true; endMonth.value = ""; }
+         if(endYear) { endYear.disabled = true; endYear.value = ""; }
+       } else {
+         if(endMonth) endMonth.disabled = false;
+         if(endYear) endYear.disabled = false;
+       }
+    });
+  }
+
+  function editExperience(index, btn) {
+    const data = JSON.parse(btn.getAttribute('data-experience'));
+    document.getElementById('experience-index').value = index;
+    document.getElementById('experience-company').value = data.company;
+    document.getElementById('experience-role').value = data.role;
+    document.getElementById('experience-description').value = data.description;
+    
+    // Handle Dates (YYYY-MM)
+    if(data.start_date) {
+       const [y, m] = data.start_date.split('-');
+       document.getElementById('exp-start-year').value = y;
+       document.getElementById('exp-start-month').value = m;
+    }
+    
+    if(data.end_date) {
+       const [y, m] = data.end_date.split('-');
+       document.getElementById('exp-end-year').value = y;
+       document.getElementById('exp-end-month').value = m;
+    }
+
+    const isCurrent = data.is_current === true || data.is_current === "true" || data.duration.toLowerCase().includes('present');
+    const check = document.getElementById('experience-is-current');
+    check.checked = isCurrent;
+    check.dispatchEvent(new Event('change'));
+
+    document.getElementById('experience-action').value = "update";
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetExperienceForm() {
+    document.getElementById('experience-form').reset();
+    document.getElementById('experience-index').value = "";
+    document.getElementById('experience-action').value = "add";
+    
+    document.getElementById('exp-end-month').disabled = false;
+    document.getElementById('exp-end-year').disabled = false;
+  }
+
+  function editProject(index, btn) {
+    const data = JSON.parse(btn.getAttribute('data-project'));
+    document.getElementById('proj-index').value = index;
+    document.getElementById('proj-title').value = data.title;
+    document.getElementById('proj-desc').value = data.description;
+    document.getElementById('proj-link').value = data.link || "";
+    document.getElementById('proj-demo-link').value = data.demo_link || "";
+    
+    // Handle existing images
+    const imgContainer = document.getElementById('proj-images-list');
+    imgContainer.innerHTML = "";
+    if (data.images && data.images.length > 0) {
+       document.getElementById('proj-existing-images').classList.remove('hidden');
+       data.images.forEach(img => {
+          const div = document.createElement('div');
+          div.className = "relative inline-block";
+          div.innerHTML = `
+            <img src="/static/uploads/${img}" class="h-16 w-16 object-cover rounded border border-gray-600">
+            <label class="absolute -top-2 -right-2 bg-red-600 rounded-full p-1 cursor-pointer hover:bg-red-500 shadow-md">
+               <input type="checkbox" name="delete_images" value="${img}" class="hidden peer">
+               <i class="fa-solid fa-xmark text-white text-xs block w-3 h-3 text-center leading-3 peer-checked:opacity-50"></i>
+               <div class="absolute inset-0 bg-red-800/80 rounded-full hidden peer-checked:block pointer-events-none"></div>
+            </label>
+          `;
+          // Add visual feedback for deletion
+          const checkbox = div.querySelector('input');
+          const imgEl = div.querySelector('img');
+          checkbox.addEventListener('change', function() {
+             if(this.checked) imgEl.classList.add('opacity-25', 'grayscale');
+             else imgEl.classList.remove('opacity-25', 'grayscale');
+          });
+          imgContainer.appendChild(div);
+       });
+    } else {
+       document.getElementById('proj-existing-images').classList.add('hidden');
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetProjectForm() {
+    document.getElementById('project-form').reset();
+    document.getElementById('proj-index').value = "";
+    document.getElementById('proj-existing-images').classList.add('hidden');
+    document.getElementById('proj-images-list').innerHTML = "";
+  }
+
+  function editSkill(index, btn) {
+    const data = JSON.parse(btn.getAttribute('data-skill'));
+    document.getElementById('skill-index').value = index;
+    document.getElementById('skill-name').value = data.name;
+    document.getElementById('skill-icon').value = data.icon || "";
+    document.getElementById('skill-level').value = data.level || "Intermediate";
+    document.getElementById('skill-action').value = "update";
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetSkillForm() {
+    document.getElementById('skill-form').reset();
+    document.getElementById('skill-index').value = "";
+    document.getElementById('skill-action').value = "add";
+  }
+
+  function editSocial(index, btn) {
+    const data = JSON.parse(btn.getAttribute('data-social'));
+    document.getElementById('social-index').value = index;
+    document.getElementById('social-name').value = data.name;
+    document.getElementById('social-url').value = data.url;
+    document.getElementById('social-icon').value = data.icon || "";
+    document.getElementById('social-action').value = "update";
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetSocialForm() {
+    document.getElementById('social-form').reset();
+    document.getElementById('social-index').value = "";
+    document.getElementById('social-action').value = "add";
+  }
+
+  // Init tab
+  document.addEventListener("DOMContentLoaded", () => {
+    const savedTab = localStorage.getItem('adminTab') || 'site';
+    showTab(savedTab);
+    window.addEventListener('resize', () => { if (window.innerWidth >= 768) closeAdminSidebar(); });
+  });
+</script>
+{% endblock %}
