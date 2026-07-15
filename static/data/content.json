@@ -36,77 +36,392 @@
     {
       "name": "Python",
       "icon": "fa-brands fa-python",
-      "level": "Advanced"
+      "level": "Advanced",
+      "category": "Programming Languages"
     },
     {
-      "name": "Pandas",
-      "icon": "fa-solid fa-table",
-      "level": "Advanced"
-    },
-    {
-      "name": "NumPy",
-      "icon": "fa-solid fa-cubes",
-      "level": "Advanced"
-    },
-    {
-      "name": "REST APIs",
-      "icon": "fa-solid fa-plug",
-      "level": "Advanced"
-    },
-    {
-      "name": "PyTorch",
-      "icon": "fa-solid fa-microchip",
-      "level": "Advanced"
-    },
-    {
-      "name": "AI Model Integration (APIs)",
-      "icon": "fa-solid fa-code-branch",
-      "level": "Advanced"
-    },
-    {
-      "name": "Flask",
-      "icon": "fa-solid fa-fire",
-      "level": "Advanced"
-    },
-    {
-      "name": "Django",
-      "icon": "fa-solid fa-leaf",
-      "level": "Advanced"
-    },
-    {
-      "name": "Task Automation & Scripting",
-      "icon": "fa-solid fa-gears",
-      "level": "Advanced"
-    },
-    {
-      "name": "File Handling & Error Handling",
-      "icon": "fa-solid fa-file",
-      "level": "Advanced"
-    },
-    {
-      "name": "Matplotlib",
-      "icon": "fa-solid fa-chart-line",
-      "level": "Advanced"
-    },
-    {
-      "name": "AI & Machine Learning",
-      "icon": "fa-solid fa-robot",
-      "level": "Advanced"
-    },
-    {
-      "name": "MySQL",
+      "name": "SQL",
       "icon": "fa-solid fa-database",
-      "level": "Intermediate"
+      "level": "Advanced",
+      "category": "Programming Languages"
     },
     {
-      "name": "Scikit-Learn",
+      "name": "HTML",
+      "icon": "fa-brands fa-html5",
+      "level": "Advanced",
+      "category": "Programming Languages"
+    },
+    {
+      "name": "CSS",
+      "icon": "fa-brands fa-css3-alt",
+      "level": "Advanced",
+      "category": "Programming Languages"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "fa-brands fa-js",
+      "level": "Advanced",
+      "category": "Programming Languages"
+    },
+    {
+      "name": "Machine Learning",
+      "icon": "fa-solid fa-robot",
+      "level": "Advanced",
+      "category": "AI / Machine Learning"
+    },
+    {
+      "name": "Deep Learning",
       "icon": "fa-solid fa-brain",
-      "level": "Intermediate"
+      "level": "Advanced",
+      "category": "AI / Machine Learning"
+    },
+    {
+      "name": "LSTM",
+      "icon": "fa-solid fa-wave-square",
+      "level": "Advanced",
+      "category": "AI / Machine Learning"
+    },
+    {
+      "name": "CNN",
+      "icon": "fa-solid fa-th-large",
+      "level": "Advanced",
+      "category": "AI / Machine Learning"
+    },
+    {
+      "name": "Random Forest",
+      "icon": "fa-solid fa-tree",
+      "level": "Advanced",
+      "category": "AI / Machine Learning"
+    },
+    {
+      "name": "Computer Vision",
+      "icon": "fa-solid fa-eye",
+      "level": "Advanced",
+      "category": "AI / Machine Learning"
+    },
+    {
+      "name": "OpenCV",
+      "icon": "fa-solid fa-camera",
+      "level": "Advanced",
+      "category": "AI / Machine Learning"
+    },
+    {
+      "name": "Tesseract OCR",
+      "icon": "fa-solid fa-file-lines",
+      "level": "Advanced",
+      "category": "AI / Machine Learning"
+    },
+    {
+      "name": "NLP",
+      "icon": "fa-solid fa-comments",
+      "level": "Advanced",
+      "category": "AI / Machine Learning"
+    },
+    {
+      "name": "Recommendation Systems",
+      "icon": "fa-solid fa-thumbs-up",
+      "level": "Advanced",
+      "category": "AI / Machine Learning"
+    },
+    {
+      "name": "Predictive Modeling",
+      "icon": "fa-solid fa-chart-line",
+      "level": "Advanced",
+      "category": "AI / Machine Learning"
     },
     {
       "name": "TensorFlow",
       "icon": "fa-solid fa-network-wired",
-      "level": "Intermediate"
+      "level": "Advanced",
+      "category": "AI / Machine Learning"
+    },
+    {
+      "name": "Scikit-learn",
+      "icon": "fa-solid fa-vial",
+      "level": "Advanced",
+      "category": "AI / Machine Learning"
+    },
+    {
+      "name": "AI-Powered Applications",
+      "icon": "fa-solid fa-lightbulb",
+      "level": "Advanced",
+      "category": "AI / Machine Learning"
+    },
+    {
+      "name": "Python Automation",
+      "icon": "fa-solid fa-robot",
+      "level": "Advanced",
+      "category": "Automation & Scripting"
+    },
+    {
+      "name": "Workflow Automation",
+      "icon": "fa-solid fa-gears",
+      "level": "Advanced",
+      "category": "Automation & Scripting"
+    },
+    {
+      "name": "APScheduler",
+      "icon": "fa-solid fa-clock",
+      "level": "Advanced",
+      "category": "Automation & Scripting"
+    },
+    {
+      "name": "Web Scraping",
+      "icon": "fa-solid fa-spider",
+      "level": "Advanced",
+      "category": "Automation & Scripting"
+    },
+    {
+      "name": "Task Scheduling",
+      "icon": "fa-solid fa-calendar-check",
+      "level": "Advanced",
+      "category": "Automation & Scripting"
+    },
+    {
+      "name": "API Polling",
+      "icon": "fa-solid fa-sync-alt",
+      "level": "Advanced",
+      "category": "Automation & Scripting"
+    },
+    {
+      "name": "Data Pipeline Automation",
+      "icon": "fa-solid fa-stream",
+      "level": "Advanced",
+      "category": "Automation & Scripting"
+    },
+    {
+      "name": "Process Automation",
+      "icon": "fa-solid fa-cogs",
+      "level": "Advanced",
+      "category": "Automation & Scripting"
+    },
+    {
+      "name": "Multithreading",
+      "icon": "fa-solid fa-code-branch",
+      "level": "Advanced",
+      "category": "Automation & Scripting"
+    },
+    {
+      "name": "Scripting",
+      "icon": "fa-solid fa-keyboard",
+      "level": "Advanced",
+      "category": "Automation & Scripting"
+    },
+    {
+      "name": "Exploratory Data Analysis (EDA)",
+      "icon": "fa-solid fa-chart-pie",
+      "level": "Advanced",
+      "category": "Data Analysis & Science"
+    },
+    {
+      "name": "Data Cleaning",
+      "icon": "fa-solid fa-broom",
+      "level": "Advanced",
+      "category": "Data Analysis & Science"
+    },
+    {
+      "name": "Data Preprocessing",
+      "icon": "fa-solid fa-filter",
+      "level": "Advanced",
+      "category": "Data Analysis & Science"
+    },
+    {
+      "name": "Feature Engineering",
+      "icon": "fa-solid fa-layer-group",
+      "level": "Advanced",
+      "category": "Data Analysis & Science"
+    },
+    {
+      "name": "Statistical Analysis",
+      "icon": "fa-solid fa-chart-bar",
+      "level": "Advanced",
+      "category": "Data Analysis & Science"
+    },
+    {
+      "name": "Pandas",
+      "icon": "fa-solid fa-table",
+      "level": "Advanced",
+      "category": "Data Analysis & Science"
+    },
+    {
+      "name": "NumPy",
+      "icon": "fa-solid fa-cubes",
+      "level": "Advanced",
+      "category": "Data Analysis & Science"
+    },
+    {
+      "name": "Matplotlib",
+      "icon": "fa-solid fa-chart-area",
+      "level": "Advanced",
+      "category": "Data Analysis & Science"
+    },
+    {
+      "name": "Seaborn",
+      "icon": "fa-solid fa-water",
+      "level": "Advanced",
+      "category": "Data Analysis & Science"
+    },
+    {
+      "name": "Power BI",
+      "icon": "fa-solid fa-chart-simple",
+      "level": "Advanced",
+      "category": "Data Analysis & Science"
+    },
+    {
+      "name": "Business Intelligence",
+      "icon": "fa-solid fa-lightbulb",
+      "level": "Advanced",
+      "category": "Data Analysis & Science"
+    },
+    {
+      "name": "Dashboard Development",
+      "icon": "fa-solid fa-tachometer-alt",
+      "level": "Advanced",
+      "category": "Data Analysis & Science"
+    },
+    {
+      "name": "Jupyter Notebook",
+      "icon": "fa-solid fa-book",
+      "level": "Advanced",
+      "category": "Data Analysis & Science"
+    },
+    {
+      "name": "Django",
+      "icon": "fa-solid fa-leaf",
+      "level": "Advanced",
+      "category": "Web & Backend Frameworks"
+    },
+    {
+      "name": "Flask",
+      "icon": "fa-solid fa-fire",
+      "level": "Advanced",
+      "category": "Web & Backend Frameworks"
+    },
+    {
+      "name": "FastAPI",
+      "icon": "fa-solid fa-rocket",
+      "level": "Advanced",
+      "category": "Web & Backend Frameworks"
+    },
+    {
+      "name": "REST API Development",
+      "icon": "fa-solid fa-plug",
+      "level": "Advanced",
+      "category": "Web & Backend Frameworks"
+    },
+    {
+      "name": "API Integration",
+      "icon": "fa-solid fa-plug",
+      "level": "Advanced",
+      "category": "Web & Backend Frameworks"
+    },
+    {
+      "name": "JSON",
+      "icon": "fa-solid fa-code",
+      "level": "Advanced",
+      "category": "Web & Backend Frameworks"
+    },
+    {
+      "name": "JWT Authentication",
+      "icon": "fa-solid fa-key",
+      "level": "Advanced",
+      "category": "Web & Backend Frameworks"
+    },
+    {
+      "name": "Web Application Development",
+      "icon": "fa-solid fa-desktop",
+      "level": "Advanced",
+      "category": "Full Stack & Desktop"
+    },
+    {
+      "name": "Desktop Application Development",
+      "icon": "fa-solid fa-desktop",
+      "level": "Advanced",
+      "category": "Full Stack & Desktop"
+    },
+    {
+      "name": "HTML/CSS UI Design",
+      "icon": "fa-solid fa-paint-brush",
+      "level": "Advanced",
+      "category": "Full Stack & Desktop"
+    },
+    {
+      "name": "Leaflet.js",
+      "icon": "fa-solid fa-map",
+      "level": "Advanced",
+      "category": "Full Stack & Desktop"
+    },
+    {
+      "name": "Chart.js",
+      "icon": "fa-solid fa-chart-simple",
+      "level": "Advanced",
+      "category": "Full Stack & Desktop"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "fa-solid fa-database",
+      "level": "Advanced",
+      "category": "Databases"
+    },
+    {
+      "name": "SQLite",
+      "icon": "fa-solid fa-database",
+      "level": "Advanced",
+      "category": "Databases"
+    },
+    {
+      "name": "Database Design",
+      "icon": "fa-solid fa-table-columns",
+      "level": "Advanced",
+      "category": "Databases"
+    },
+    {
+      "name": "Data Modeling",
+      "icon": "fa-solid fa-project-diagram",
+      "level": "Advanced",
+      "category": "Databases"
+    },
+    {
+      "name": "Query Optimization",
+      "icon": "fa-solid fa-tachometer-alt",
+      "level": "Advanced",
+      "category": "Databases"
+    },
+    {
+      "name": "Git",
+      "icon": "fa-brands fa-git-alt",
+      "level": "Advanced",
+      "category": "Tools & DevOps"
+    },
+    {
+      "name": "GitHub",
+      "icon": "fa-brands fa-github",
+      "level": "Advanced",
+      "category": "Tools & DevOps"
+    },
+    {
+      "name": "Docker",
+      "icon": "fa-brands fa-docker",
+      "level": "Advanced",
+      "category": "Tools & DevOps"
+    },
+    {
+      "name": "Docker Compose",
+      "icon": "fa-brands fa-docker",
+      "level": "Advanced",
+      "category": "Tools & DevOps"
+    },
+    {
+      "name": "SDLC",
+      "icon": "fa-solid fa-project-diagram",
+      "level": "Advanced",
+      "category": "Tools & DevOps"
+    },
+    {
+      "name": "Agile",
+      "icon": "fa-solid fa-chart-line",
+      "level": "Advanced",
+      "category": "Tools & DevOps"
     }
   ],
   "experience": [
@@ -182,5 +497,15 @@
     "phone": "",
     "address": "",
     "form_message": "Get in touch with me for any inquiries or opportunities."
-  }
+  },
+  "skill_categories": [
+    "Programming Languages",
+    "AI / Machine Learning",
+    "Automation & Scripting",
+    "Data Analysis & Science",
+    "Web & Backend Frameworks",
+    "Full Stack & Desktop",
+    "Databases",
+    "Tools & DevOps"
+  ]
 }
